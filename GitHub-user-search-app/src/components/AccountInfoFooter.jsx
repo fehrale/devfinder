@@ -13,15 +13,15 @@ export default function AccountInfoFooter() {
                 </li>
                 <li className="account-info-footer__li account-info-footer__twit">
                     <img src={twitter} alt="twitter icon" className="account-info-footer__icon"/>
-                    <a className="account-info-footer__twit">San Francisco</a>
+                    <a className="account-info-footer__twit" href="#">@github</a>
                 </li>
                 <li className="account-info-footer__li account-info-footer__link">
                     <img src={link} alt="link icon" className="account-info-footer__icon"/>
-                    <a className="account-info-footer__blog">San Francisco</a>
+                    <a className="account-info-footer__blog" href="#">@github</a>
                 </li>
                 <li className="account-info-footer__li account-info-footer__git">
                     <img src={building} alt="building icon" className="account-info-footer__icon"/>
-                    <span className="account-info-footer__contact">San Francisco</span>
+                    <span className="account-info-footer__contact">Microsoft</span>
                 </li>
             </ul>
         </footer>

@@ -123,7 +123,6 @@ header {
     font-size: 18px;
     padding: 0;
     cursor: pointer;
-    color: var(--bio-color);
 }
 
 .search__btn {
@@ -155,6 +154,10 @@ header {
     min-height: 419px;
 }
 
+.account-info-header {
+    margin-bottom: 32px;
+}
+
 .account-info__icon {
     width: 117px;
     height: 117px;
@@ -164,17 +167,21 @@ header {
 .account-info__wrapper {
     box-sizing: border-box;
     width: 100%;
-    max-width: 480px;
 }
 
-.account-info-header {
+.account-info-header__icon {
+    display: none;
+}
+
+.account-info-header__wrapper {
+    display: flex;
+    justify-content: space-between;
     margin-bottom: 20px;
 }
 
 .account-info-header__main-info {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
+    flex-direction: column;
 }
 
 .account-info-header__name {
@@ -189,15 +196,19 @@ header {
     color: var(--bio-color);
 }
 
+.account-info-header__date-registr {
+    display: none;
+}
+
 .account-info-header__nickname {
     font-size: var(--font-size-nick);
     color: var(--btn-color);
 }
 
-.account-info-body__bio {
+.account-info-header__bio {
     color: var(--bio-color);
     font-size: var(--font-size-normal);
-    margin-bottom: 32px;
+    margin-top: 0;
 }
 
 .account-info-body__statistics {
@@ -208,11 +219,10 @@ header {
     /*flex-direction: row;*/
     /*justify-content: flex-start;*/
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 12px;
-    padding: 15px 30px;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 15px 30px 15px 32px;
     margin-bottom: 37px;
-    /*gap: 90px;*/
+    /*width: 100%;*/
 }
 
 .account-info-body__statistics-item {
@@ -244,11 +254,11 @@ header {
 .account-info-footer__li {
     display: flex;
     align-items: center;
+    font-size: var(--font-size-normal);
 }
 
 .account-info-footer__contact {
     color: var(--contact-color);
-    font-size: var(--font-size-normal);
 }
 
 .account-info-footer__icon {
@@ -264,4 +274,164 @@ a {
 
 a:hover {
     opacity: 85%;
+}
+
+/*tablet*/
+@media (max-width: 1199px) {
+
+    .container {
+        max-width: 573px;
+    }
+
+    .account-info {
+        padding: 40px;
+    }
+
+    .account-info-header {
+        margin-bottom: 32px;
+    }
+
+    .account-info__icon {
+        display: none;
+    }
+
+    .account-info-header__icon {
+        display: inline;
+        border-radius: 50%;
+        width: 117px;
+    }
+
+    .account-info-header__wrapper {
+        flex-direction: row;
+        gap: 40px;
+        justify-content: flex-start;
+        margin-bottom: 24px;
+    }
+
+    .account-info-header__main-info {
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .account-info-header__nickname {
+        margin-bottom: 5px;
+    }
+
+    .account-info-header__date-registration {
+        display: none;
+    }
+
+    .account-info-header__date-registr {
+        font-size: var(--font-size-normal);
+        color: var(--bio-color);
+        display: inline;
+    }
+
+    .account-info-header__bio {
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+
+}
+
+/*mobile*/
+@media (max-width: 576px) {
+    .container {
+        max-width: 327px;
+    }
+
+    .search {
+        padding: 8px;
+        margin-bottom: 16px;
+    }
+
+    .search__wrapper {
+        padding-left: 16px;
+        gap: 6px;
+    }
+
+    .search__icon {
+        width: 20px;
+    }
+
+    .search__input {
+        font-size: var(--font-size-main);
+    }
+
+    .search__btn {
+        padding: 13px 15px;
+        max-width: 184px;
+    }
+
+    .account-info {
+        padding: 32px 24px;
+        min-height: 434px;
+    }
+
+    .account-info-header__icon {
+        width: 70px;
+        height: 70px;
+    }
+
+    .account-info-header {
+        margin-bottom: 23px;
+    }
+
+    .account-info-header__wrapper {
+        gap: 15px;
+        margin-bottom: 33px;
+    }
+
+    .account-info-header__name {
+        font-size: var(--font-size-main);
+    }
+
+    .account-info-header__nickname {
+        font-size: var(--font-size-main);
+    }
+
+    .account-info-header__date-registr {
+        font-size: var(--font-size-main);
+    }
+
+    .account-info-header__bio {
+        font-size: var(--font-size-main);
+    }
+
+    .account-info-body__statistics-title {
+        font-size: var(--font-size-static);
+    }
+
+    .account-info-body__statistics-val-num {
+        font-size: var(--font-size-nick);
+    }
+
+    .account-info-footer__social {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .account-info-footer__li {
+        font-size: var(--font-size-main);
+    }
+
+    .account-info-footer__twit {
+        order: 1;
+    }
+
+    .account-info-footer__git {
+        order: 2;
+    }
+
+    .account-info-body__statistics {
+        justify-content: space-between;
+        gap: 30px;
+    }
+
+    .account-info-body__statistics-item {
+        gap: 6px;
+    }
+
+    .account-info-body__statistics-val-num {
+        text-align: center;
+    }
 }
