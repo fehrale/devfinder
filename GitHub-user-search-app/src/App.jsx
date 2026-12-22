@@ -22,11 +22,13 @@ const defaultUser = {
 function App() {
     const [userInfo, setUserInfo] = useState(defaultUser);
     const [theme, setTheme] = useState('light');
+    const [error, setError] = useState('');
+
     return (
         <section className="container">
             <Header theme={theme} setTheme={setTheme} />
-            <Search setUserInfo={setUserInfo}/>
-            <AccountInfo userInfo={userInfo}/>
+            <Search setUserInfo={setUserInfo} theme={theme} error={error} setError={setError}/>
+            {error.length > 0 ? null : <AccountInfo userInfo={userInfo} theme={theme}/>}
         </section>
     )
 }
