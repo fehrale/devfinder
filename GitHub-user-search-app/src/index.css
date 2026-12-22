@@ -257,8 +257,15 @@ header {
     font-size: var(--font-size-normal);
 }
 
+.account-info-footer__li-opacity {
+    opacity: 70%;
+    text-decoration: none;
+}
+
 .account-info-footer__contact {
     color: var(--contact-color);
+    text-decoration: none;
+    pointer-events: none;
 }
 
 .account-info-footer__icon {
@@ -266,13 +273,13 @@ header {
     margin-right: 16px;
 }
 
-a {
+.account-info-footer__blog {
     cursor: pointer;
     text-decoration: underline;
     color: var(--contact-color);
 }
 
-a:hover {
+.account-info-footer__blog:hover {
     opacity: 85%;
 }
 
@@ -414,12 +421,12 @@ a:hover {
         font-size: var(--font-size-main);
     }
 
-    .account-info-footer__twit {
-        order: 1;
+    .account-info-footer__li:nth-child(1) {
+        order: -2;
     }
 
-    .account-info-footer__git {
-        order: 2;
+    .account-info-footer__li:nth-child(3) {
+        order: -1;
     }
 
     .account-info-body__statistics {

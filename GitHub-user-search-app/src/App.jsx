@@ -1,13 +1,32 @@
 import Header from './components/Header';
 import Search from './components/Search';
 import AccountInfo from "./components/AccountInfo.jsx";
+import {useState} from "react";
+import user from "./assets/user.svg"
+
+const defaultUser = {
+    login: 'octocat',
+    name: 'The Octocat',
+    avatar_url: user,
+    bio: 'This profile has no bio',
+    created_at: '2011-01-25',
+    followers: 3938,
+    following: 9,
+    public_repos: 8,
+    location: 'San Francisco',
+    blog: 'https://github.blog',
+    twitter_username: null,
+    company: '@github'
+}
 
 function App() {
+    const [userInfo, setUserInfo] = useState(defaultUser);
+    const [theme, setTheme] = useState('light');
     return (
         <section className="container">
-            <Header/>
-            <Search/>
-            <AccountInfo/>
+            <Header theme={theme} setTheme={setTheme} />
+            <Search setUserInfo={setUserInfo}/>
+            <AccountInfo userInfo={userInfo}/>
         </section>
     )
 }
