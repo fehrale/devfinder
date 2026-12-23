@@ -1,15 +1,19 @@
 export default function Header({theme, setTheme}) {
     function toggleTheme() {
-        switch (theme) {
-            case "dark":
-                setTheme("light");
-                document.body.style.backgroundColor = '#F6F8FF';
-                break;
-            case "light":
-                setTheme("dark");
-                document.body.style.backgroundColor = '#141D2F';
-                break;
-        }
+        const switchTheme = theme === 'dark' ? 'light' : 'dark';
+        setTheme(switchTheme);
+        localStorage.setItem('theme', switchTheme);
+        document.body.style.backgroundColor = switchTheme === 'dark' ? '#141D2F' : '#F6F8FF';
+        // switch (theme) {
+        //     case "dark":
+        //         setTheme("light");
+        //         document.body.style.backgroundColor = '#F6F8FF';
+        //         break;
+        //     case "light":
+        //         setTheme("dark");
+        //         document.body.style.backgroundColor = '#141D2F';
+        //         break;
+        // }
     }
 
     return (

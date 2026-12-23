@@ -19,7 +19,7 @@ export default function AccountInfoFooter({location, blog, twitter, company, the
                     <li key={item.id} className={`account-info-footer__li ${item.valueSocial ? '' : 'account-info-footer__li-opacity'}`}>
                         <img src={item.icon} alt="location icon" className="account-info-footer__icon"/>
                         {item.valueSocial === blog ?
-                            <a className={`
+                            <a target="_blank" className={`
                                 ${item.valueSocial ? 'account-info-footer__blog' : 'account-info-footer__contact'}
                                 ${theme === 'dark' ? 'dark__theme-text' : ''}
                             `}

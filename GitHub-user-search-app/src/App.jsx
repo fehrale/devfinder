@@ -21,8 +21,13 @@ const defaultUser = {
 
 function App() {
     const [userInfo, setUserInfo] = useState(defaultUser);
-    const [theme, setTheme] = useState('light');
+    // const [theme, setTheme] = useState('light');
     const [error, setError] = useState('');
+    const [theme, setTheme] = useState(() => {
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.body.style.backgroundColor = savedTheme === 'dark' ? '#141D2F' : '#F6F8FF';
+        return savedTheme;
+    });
 
     return (
         <section className="container">
